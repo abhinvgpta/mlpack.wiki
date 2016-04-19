@@ -59,6 +59,7 @@ Preprocessing can be implemented using armadillo library, that will encourage us
     using namespace mlpack::optimization;
     using namespace arma;
     using namespace mlpack::pca;
+    
     template<
         typename PerformanceFunction,
         typename OutputLayerType,
