@@ -52,12 +52,13 @@ Preprocessing can be implemented using armadillo library, that will encourage us
     #include <mlpack/methods/ann/ffn.hpp>
     #include <mlpack/methods/ann/performance_functions/mse_function.hpp>
     #include <mlpack/core/optimizers/rmsprop/rmsprop.hpp>
+    #include <mlpack/methods/pca/pca.hpp>
     
     using namespace mlpack;
     using namespace mlpack::ann;
     using namespace mlpack::optimization;
     using namespace arma;
-    
+    using namespace mlpack::pca;
     template<
         typename PerformanceFunction,
         typename OutputLayerType,
@@ -149,6 +150,20 @@ Preprocessing can be implemented using armadillo library, that will encourage us
           dataset.n_cols - 1);
       mat testLabels = dataset.submat(dataset.n_rows - 1, 0, dataset.n_rows - 1,
           dataset.n_cols - 1);
+      
+                  
+      // Reducing the dimension of the dataset
+      PCA p;
+      double trainVarRetained, testVarRetained;
+      std::cout<<"Applying PCA on training dataset\n";
+      trainVarRetained = p.Apply(trainData,10);
+      std::cout<<"PCA complete on training dataset\n"<<trainData.n_rows<<"\n";
+      std::cout<<"Applying PCA on test dataset\n";
+      testVarRetained = p.Apply(testData, 10);
+      std::cout<<"PCA complete on test dataset\n"<<testData.n_rows<<"\n";
+  
+  
+
       double classificationError = BuildNetwork<LogisticFunction,
                           BinaryClassificationLayer,
                           MeanSquaredErrorFunction>
@@ -165,8 +180,13 @@ Preprocessing can be implemented using armadillo library, that will encourage us
 
     /**
     Output:
+    Applying PCA on training dataset
+    PCA complete on training dataset
+    10
+    Applying PCA on test dataset
+    PCA complete on test dataset
+    10
     Starting Training the network
-    Classification Error: 0.0179211
+    Classification Error: 0.00358423
     **/
-
 
